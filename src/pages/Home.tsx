@@ -1,5 +1,7 @@
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { TrendingUp, Wallet, Shield, BarChart3, ArrowRight } from 'lucide-react'
+import { api } from '../lib/api'
 
 const stats = [
   { label: 'Total Users', value: '5' },
@@ -31,15 +33,6 @@ const features = [
   },
 ]
 
-const reviewers = [
-  'Alexander Kaka',
-  'Wonder',
-  'Me',
-  'Joe',
-  'GM',
-  'A friend in Church',
-]
-
 const homeScreenshots = [
   { src: '/Assests/Images/Sample_Mobile_Screenshots/Chama_UI.jpeg', alt: 'Chama UI', desc: 'Main dashboard of an active chama showing total contributions, member count, and recent activity timeline for the "Crackers" investment group.' },
   { src: '/Assests/Images/Sample_Mobile_Screenshots/Equity_screen.jpeg', alt: 'Equity Screen', desc: 'Individual equity tracker displaying total invested amount, current portfolio value, unrealized gains or losses, and percentage growth across all assets.' },
@@ -52,6 +45,19 @@ const homeScreenshots = [
 ]
 
 export default function Home() {
+  const [users, setUsers] = useState<Array<{ full_name: string | null; username: string }>>([])
+
+  useEffect(() => {
+    api.get<Array<{ full_name: string | null; username: string }>>('/users')
+      .then(setUsers)
+      .catch(() => setUsers([]))
+  }, [])
+
+  const displayNames = users
+    .map(u => u.full_name || u.username)
+    .filter(Boolean)
+    .slice(0, 10)
+
   return (
     <div>
       {/* HERO */}
@@ -71,7 +77,7 @@ export default function Home() {
             <h1 className="font-display font-bold text-4xl sm:text-5xl lg:text-6xl leading-[1.05] tracking-tight uppercase mb-6">
               Your money,
               <br />
-              <span className="text-gold">elevated.</span>
+              <span className="text-gold">made simple.</span>
             </h1>
 
             <p className="text-text-muted text-lg sm:text-xl max-w-xl mb-10 leading-relaxed">
@@ -119,22 +125,32 @@ export default function Home() {
       {/* MARQUEE / REVIEWS */}
       <section className="border-b border-border bg-black overflow-hidden py-6">
         <div className="relative w-full overflow-hidden">
-          <div className="flex animate-marquee-ltr">
-            {[...reviewers, ...reviewers].map((name, i) => (
-              <span
-                key={i}
-                className="inline-flex items-center gap-3 mx-8 whitespace-nowrap"
-              >
-                <span className="w-2 h-2 bg-gold rounded-full flex-shrink-0" />
-                <span className="font-display font-bold text-sm text-white uppercase tracking-wider">
-                  {name}
+          {displayNames.length > 0 ? (
+            <div className="flex animate-marquee-ltr">
+              {[...displayNames, ...displayNames].map((name, i) => (
+                <span
+                  key={i}
+                  className="inline-flex items-center gap-3 mx-8 whitespace-nowrap"
+                >
+                  <span className="w-2 h-2 bg-gold rounded-full flex-shrink-0" />
+                  <span className="font-display font-bold text-sm text-white uppercase tracking-wider">
+                    {name}
+                  </span>
                 </span>
-                <span className="font-mono text-xs text-txtFaint uppercase tracking-widest">
-                  Verified User
+              ))}
+            </div>
+          ) : (
+            <div className="flex animate-marquee-ltr">
+              {[...Array(2)].map((_, i) => (
+                <span key={i} className="inline-flex items-center gap-3 mx-8 whitespace-nowrap">
+                  <span className="w-2 h-2 bg-gold rounded-full flex-shrink-0" />
+                  <span className="font-display font-bold text-sm text-white uppercase tracking-wider">
+                    Loading users...
+                  </span>
                 </span>
-              </span>
-            ))}
-          </div>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 

@@ -5,8 +5,8 @@ export default function Preloader() {
   const [lettersFilled, setLettersFilled] = useState(false)
 
   useEffect(() => {
-    const letterTimer = setTimeout(() => setLettersFilled(true), 100)
-    const dismissTimer = setTimeout(() => setVisible(false), 2400)
+    const letterTimer = setTimeout(() => setLettersFilled(true), 200)
+    const dismissTimer = setTimeout(() => setVisible(false), 10000)
 
     return () => {
       clearTimeout(letterTimer)
@@ -24,7 +24,7 @@ export default function Preloader() {
             <span
               key={i}
               className={`pld ${lettersFilled ? 'filled' : ''}`}
-              style={{ transitionDelay: `${i * 120}ms` }}
+              style={{ transitionDelay: `${i * 150}ms` }}
             >
               {char}
             </span>
