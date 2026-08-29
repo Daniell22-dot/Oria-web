@@ -1,5 +1,5 @@
 {
-  "name": "doriaweb",
+  "name": "oriaweb",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -8,21 +8,21 @@
     "build": "tsc && vite build",
     "preview": "vite preview"
   },
+  "dependencies": {
+    "lucide-react": "^0.344.0",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7",
+    "react-router-dom": "^6.22.0"
+  },
   "devDependencies": {
-    "@tailwindcss/vite": "^4.3.3",
-    "@types/react": "^19.2.18",
-    "@types/react-dom": "^19.2.5",
-    "@vitejs/plugin-react": "^6.1.1",
-    "autoprefixer": "^10.5.4",
-    "postcss": "^8.5.26",
-    "tailwindcss": "^4.3.3",
+    "@tailwindcss/vite": "^4.1.8",
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.3",
+    "autoprefixer": "^10.4.17",
+    "postcss": "^8.4.35",
+    "tailwindcss": "^4.1.8",
     "typescript": "~6.0.2",
     "vite": "^8.2.2"
-  },
-  "dependencies": {
-    "lucide-react": "^1.37.0",
-    "react": "^19.2.8",
-    "react-dom": "^19.2.8",
-    "react-router-dom": "^7.18.3"
   }
 }
