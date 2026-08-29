@@ -19,8 +19,7 @@ const footerLinks = [
   {
     title: 'Legal',
     links: [
-      { to: '/about', label: 'Privacy' },
-      { to: '/about', label: 'Terms' },
+      { to: '/legal', label: 'Privacy & Rules' },
     ],
   },
 ]
