@@ -59,6 +59,12 @@ export default function Home() {
         <div className="absolute inset-0 bg-gradient-to-br from-maroon/20 via-black to-black" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_rgba(212,175,55,0.08),_transparent_50%)]" />
 
+        {/* Grid overlay */}
+        <div className="absolute inset-0 opacity-[0.03]" style={{
+          backgroundImage: 'linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px)',
+          backgroundSize: '60px 60px'
+        }} />
+
         <div className="relative mx-auto max-w-7xl px-6 py-20">
           <div className="max-w-3xl">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 border border-border bg-surface/50 mb-8">
