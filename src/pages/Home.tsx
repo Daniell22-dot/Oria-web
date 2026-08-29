@@ -1,7 +1,5 @@
-import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { TrendingUp, Wallet, Shield, BarChart3, ArrowRight } from 'lucide-react'
-import { api } from '../lib/api'
 
 const stats = [
   { label: 'Total Users', value: '5' },
@@ -33,6 +31,15 @@ const features = [
   },
 ]
 
+const testimonials = [
+  { name: 'Alexander Kaka', text: 'ORIA changed how I manage my money. Simple, fast, and truly African.', lang: 'English' },
+  { name: 'Wonder', text: 'Ninapenda jinsi ORIA inanifaa. Inafanya pesa kuwa rahisi kusimamia.', lang: 'Swahili' },
+  { name: 'Joe', text: 'The best finance app I have ever used. The chama features are outstanding.', lang: 'English' },
+  { name: 'GM', text: 'ORIA imebadilisha maisha yangu. Ninahifadhi na kuwekeza kwa urahisi.', lang: 'Swahili' },
+  { name: 'A friend in Church', text: 'Our group savings have never been this organized. Thank you ORIA.', lang: 'English' },
+  { name: 'Me', text: 'I built this because I needed it. Now everyone can have a better financial life.', lang: 'English' },
+]
+
 const homeScreenshots = [
   { src: '/Assests/Images/Sample_Mobile_Screenshots/Chama_UI.jpeg', alt: 'Chama UI', desc: 'Main dashboard of an active chama showing total contributions, member count, and recent activity timeline for the "Crackers" investment group.' },
   { src: '/Assests/Images/Sample_Mobile_Screenshots/Equity_screen.jpeg', alt: 'Equity Screen', desc: 'Individual equity tracker displaying total invested amount, current portfolio value, unrealized gains or losses, and percentage growth across all assets.' },
@@ -45,19 +52,6 @@ const homeScreenshots = [
 ]
 
 export default function Home() {
-  const [users, setUsers] = useState<Array<{ full_name: string | null; username: string }>>([])
-
-  useEffect(() => {
-    api.get<Array<{ full_name: string | null; username: string }>>('/users')
-      .then(setUsers)
-      .catch(() => setUsers([]))
-  }, [])
-
-  const displayNames = users
-    .map(u => u.full_name || u.username)
-    .filter(Boolean)
-    .slice(0, 10)
-
   return (
     <div>
       {/* HERO */}
@@ -125,32 +119,22 @@ export default function Home() {
       {/* MARQUEE / REVIEWS */}
       <section className="border-b border-border bg-black overflow-hidden py-6">
         <div className="relative w-full overflow-hidden">
-          {displayNames.length > 0 ? (
-            <div className="flex animate-marquee-ltr">
-              {[...displayNames, ...displayNames].map((name, i) => (
-                <span
-                  key={i}
-                  className="inline-flex items-center gap-3 mx-8 whitespace-nowrap"
-                >
-                  <span className="w-2 h-2 bg-gold rounded-full flex-shrink-0" />
-                  <span className="font-display font-bold text-sm text-white uppercase tracking-wider">
-                    {name}
-                  </span>
+          <div className="flex animate-marquee-ltr">
+            {[...testimonials, ...testimonials].map((t, i) => (
+              <span
+                key={i}
+                className="inline-flex items-center gap-3 mx-8 whitespace-nowrap"
+              >
+                <span className="w-2 h-2 bg-gold rounded-full flex-shrink-0" />
+                <span className="font-display font-bold text-sm text-white uppercase tracking-wider">
+                  {t.name}
                 </span>
-              ))}
-            </div>
-          ) : (
-            <div className="flex animate-marquee-ltr">
-              {[...Array(2)].map((_, i) => (
-                <span key={i} className="inline-flex items-center gap-3 mx-8 whitespace-nowrap">
-                  <span className="w-2 h-2 bg-gold rounded-full flex-shrink-0" />
-                  <span className="font-display font-bold text-sm text-white uppercase tracking-wider">
-                    Loading users...
-                  </span>
+                <span className="font-mono text-xs text-txt-faint uppercase tracking-widest">
+                  {t.text}
                 </span>
-              ))}
-            </div>
-          )}
+              </span>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -230,7 +214,7 @@ export default function Home() {
                   />
                 </div>
                 <div className="p-3 border-t border-border">
-                  <p className="font-mono text-[10px] text-txtFaint tracking-wider uppercase leading-tight">
+                  <p className="font-mono text-[10px] text-txt-faint tracking-wider uppercase leading-tight">
                     {shot.desc}
                   </p>
                 </div>
