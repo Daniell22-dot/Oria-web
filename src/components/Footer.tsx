@@ -5,7 +5,8 @@ const footerLinks = [
     title: 'Product',
     links: [
       { to: '/features', label: 'Features' },
-      { to: '/about', label: 'About' },
+      { to: '/screenshots', label: 'Screenshots' },
+      { to: '/reports', label: 'Reports' },
     ],
   },
   {
