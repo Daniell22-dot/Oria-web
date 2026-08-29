@@ -1,19 +1,9 @@
 import { useState } from 'react'
 import { FileText, X, ChevronRight } from 'lucide-react'
-import mammoth from 'mammoth'
 
 const legalFiles = [
-  { name: 'Terms and Conditions', file: 'Terms and Conditions.docx' },
-  { name: 'AI Transparency Policy', file: 'AI Transparency Policy.docx' },
-  { name: 'Account Recovery Policy', file: 'Account Recovery Policy.docx' },
-  { name: 'Acceptable Use Policy', file: 'Acceptable Use Policy.docx' },
-  { name: 'Copyright and Intellectual Property Policy', file: 'Copyright and Intellectual Property Policy.docx' },
-  { name: 'Cookie Policy', file: 'Cookie Policy.docx' },
-  { name: 'Community Guidelines', file: 'Community Guidelines.docx' },
-  { name: 'Data Deletion Policy', file: 'Data Deletion Policy.docx' },
-  { name: 'Data Breach Notification Policy', file: 'Data Breach Notification Policy.docx' },
-  { name: 'Data Retention Policy', file: 'Data Retention Policy.docx' },
-  { name: 'Information Security Policy', file: 'Information Security Policy.docx' },
+  { name: 'Terms of Use', file: 'Terms and Conditions.docx' },
+  { name: 'Data Privacy', file: 'Cookie Policy.docx' },
 ]
 
 export default function Legal() {
@@ -25,6 +15,7 @@ export default function Legal() {
     setLoading(true)
     setHtmlContent('')
     try {
+      const mammoth = (await import('mammoth')).default
       const response = await fetch(`/Legal/${encodeURIComponent(filename)}`)
       const arrayBuffer = await response.arrayBuffer()
       const result = await mammoth.convertToHtml({ arrayBuffer })
@@ -61,7 +52,6 @@ export default function Legal() {
       <section className="py-24 bg-black">
         <div className="mx-auto max-w-7xl px-6">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            {/* Document List */}
             <div className="lg:col-span-1">
               <div className="card-soft p-0 overflow-hidden sticky top-24">
                 <div className="p-4 border-b border-border">
@@ -74,20 +64,19 @@ export default function Legal() {
                     <button
                       key={doc.file}
                       onClick={() => handleSelect(doc.file)}
-                      className={`w-full text-left px-4 py-3 flex items-center gap-3 hover:bg-glassSoft transition-colors ${
-                        selectedDoc === doc.file ? 'bg-glassSoft border-l-2 border-gold' : 'border-l-2 border-transparent'
+                      className={`w-full text-left px-4 py-3 flex items-center gap-3 hover:bg-glass-soft transition-colors ${
+                        selectedDoc === doc.file ? 'bg-glass-soft border-l-2 border-gold' : 'border-l-2 border-transparent'
                       }`}
                     >
-                      <FileText size={16} className="text-txtFaint flex-shrink-0" />
+                      <FileText size={16} className="text-txt-faint flex-shrink-0" />
                       <span className="text-sm text-white font-medium truncate">{doc.name}</span>
-                      <ChevronRight size={14} className="text-txtFaint ml-auto flex-shrink-0" />
+                      <ChevronRight size={14} className="text-txt-faint ml-auto flex-shrink-0" />
                     </button>
                   ))}
                 </div>
               </div>
             </div>
 
-            {/* Document Viewer */}
             <div className="lg:col-span-2">
               <div className="card-soft min-h-[600px] flex flex-col">
                 {selectedDoc ? (
@@ -98,7 +87,7 @@ export default function Legal() {
                       </h3>
                       <button
                         onClick={() => { setSelectedDoc(null); setHtmlContent('') }}
-                        className="w-8 h-8 border border-border flex items-center justify-center text-txtFaint hover:text-gold hover:border-gold transition-colors"
+                        className="w-8 h-8 border border-border flex items-center justify-center text-txt-faint hover:text-gold hover:border-gold transition-colors"
                       >
                         <X size={16} />
                       </button>
@@ -121,8 +110,8 @@ export default function Legal() {
                 ) : (
                   <div className="flex-1 flex items-center justify-center text-center p-8">
                     <div>
-                      <FileText className="text-txtFaint mx-auto mb-4 opacity-30" size={48} />
-                      <p className="text-txtFaint text-sm">Select a document from the list to read it here.</p>
+                      <FileText className="text-txt-faint mx-auto mb-4 opacity-30" size={48} />
+                      <p className="text-txt-faint text-sm">Select a document from the list to read it here.</p>
                     </div>
                   </div>
                 )}
