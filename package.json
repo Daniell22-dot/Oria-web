@@ -10,7 +10,7 @@
     "install:vercel": "npm install --legacy-peer-deps"
   },
   "dependencies": {
-    "lucide-react": "^0.344.0",
+    "lucide-react": "^1.37.0",
     "mammoth": "^1.12.2",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
