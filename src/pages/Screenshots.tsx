@@ -129,7 +129,7 @@ export default function Screenshots() {
                   <p className="font-display font-bold text-xs text-white uppercase tracking-wider mb-1">
                     {shot.title}
                   </p>
-                  <p className="text-txtDim text-xs leading-relaxed line-clamp-3">
+                  <p className="text-txt-dim text-xs leading-relaxed line-clamp-3">
                     {shot.desc}
                   </p>
                 </div>

@@ -53,7 +53,7 @@ export default function Reports() {
                     <h3 className="font-display font-bold text-lg text-white uppercase tracking-wider mb-2">
                       {report.title}
                     </h3>
-                    <p className="text-txtDim text-sm leading-relaxed">
+                    <p className="text-txt-dim text-sm leading-relaxed">
                       {report.description}
                     </p>
                   </div>
@@ -83,7 +83,7 @@ export default function Reports() {
           onClick={() => setSelectedReport(null)}
         >
           <div className="flex items-center justify-between p-4 border-b border-border">
-            <span className="font-mono text-xs text-txtFaint tracking-widest uppercase">
+            <span className="font-mono text-xs text-txt-faint tracking-widest uppercase">
               PDF Viewer
             </span>
             <button
