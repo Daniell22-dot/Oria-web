@@ -7,10 +7,46 @@
     <link rel="apple-touch-icon" href="/icon.png" />
     <meta name="theme-color" content="#0A0A0A" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>doriaweb</title>
+    <title>ORIA Finance</title>
   </head>
   <body>
+    <div id="preloader">
+      <div style="text-align:center">
+        <div class="pl-word"></div>
+        <div class="pl-glow">Finance · Reimagined</div>
+      </div>
+    </div>
     <div id="app"></div>
     <script type="module" src="/src/main.tsx"></script>
+    <script>
+      (function () {
+        var preloader = document.getElementById("preloader");
+        if (!preloader) return;
+        var plWord = preloader.querySelector(".pl-word");
+        var text = "ORIA";
+        var chars = [];
+        text.split("").forEach(function (ch) {
+          var s = document.createElement("span");
+          s.className = "pld";
+          s.textContent = ch;
+          plWord.appendChild(s);
+          chars.push(s);
+        });
+        var idx = 0;
+        var PACE = 2000;
+        var HOLD = 2000;
+        function nextLetter() {
+          if (idx >= chars.length) { setTimeout(finish, HOLD); return; }
+          chars[idx].classList.add("filled");
+          idx++;
+          setTimeout(nextLetter, PACE);
+        }
+        function finish() {
+          preloader.classList.add("done");
+          setTimeout(function () { preloader.style.display = "none"; }, 1200);
+        }
+        setTimeout(nextLetter, 200);
+      })();
+    </script>
   </body>
 </html>
