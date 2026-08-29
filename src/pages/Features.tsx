@@ -41,10 +41,10 @@ const capabilities = [
 ]
 
 const stats = [
-  { label: 'Active Users', value: '12,400+' },
-  { label: 'Total Saved', value: '$2.8M' },
-  { label: 'Loans Disbursed', value: '$4.5M' },
-  { label: 'On-time Repayment', value: '98.5%' },
+  { label: 'Total Users', value: '5' },
+  { label: 'Transactions', value: 'KSh 2.1M+' },
+  { label: 'Loans Funded', value: 'KSh 4.5M' },
+  { label: 'Savings Rate', value: '94.2%' },
 ]
 
 export default function Features() {
