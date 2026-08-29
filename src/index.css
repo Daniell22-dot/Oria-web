@@ -41,6 +41,15 @@ body {
   overflow-x: hidden;
 }
 
+#app {
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+#app.visible {
+  opacity: 1;
+}
+
 ::selection {
   background-color: var(--color-gold);
   color: black;

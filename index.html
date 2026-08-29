@@ -42,6 +42,8 @@
         }
         function finish() {
           preloader.classList.add("done");
+          var app = document.getElementById("app");
+          if (app) app.classList.add("visible");
           setTimeout(function () { preloader.style.display = "none"; }, 1200);
         }
         setTimeout(nextLetter, 200);
