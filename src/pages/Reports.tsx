@@ -1,4 +1,5 @@
-import { FileText, Download, ExternalLink } from 'lucide-react'
+import { useState } from 'react'
+import { FileText, X } from 'lucide-react'
 
 const reports = [
   {
@@ -16,6 +17,8 @@ const reports = [
 ]
 
 export default function Reports() {
+  const [selectedReport, setSelectedReport] = useState<string | null>(null)
+
   return (
     <div>
       <section className="pt-32 pb-16 border-b border-border">
@@ -39,7 +42,8 @@ export default function Reports() {
             {reports.map((report, idx) => (
               <div
                 key={idx}
-                className="card-soft p-8 hover:border-gold/40 transition-all duration-200 group"
+                className="card-soft p-8 hover:border-gold/40 transition-all duration-200 group cursor-pointer"
+                onClick={() => setSelectedReport(report.url)}
               >
                 <div className="flex items-start gap-4 mb-6">
                   <div className="p-4 border border-border text-gold flex-shrink-0">
@@ -55,24 +59,12 @@ export default function Reports() {
                   </div>
                 </div>
 
-                <div className="flex items-center gap-3 pt-4 border-t border-border">
-                  <a
-                    href={report.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                <div className="pt-4 border-t border-border">
+                  <button
                     className="inline-flex items-center gap-2 bg-gold text-black px-5 py-2.5 font-display font-bold text-xs tracking-wider uppercase hover:bg-gold-light transition-colors"
                   >
-                    <ExternalLink size={14} />
-                    View Report
-                  </a>
-                  <a
-                    href={report.url}
-                    download
-                    className="inline-flex items-center gap-2 border border-border text-white px-5 py-2.5 font-display font-bold text-xs tracking-wider uppercase hover:bg-surface hover:border-borderLight transition-colors"
-                  >
-                    <Download size={14} />
-                    Download
-                  </a>
+                    Read Report
+                  </button>
                 </div>
 
                 <p className="mono-data mt-4 truncate">
@@ -83,6 +75,33 @@ export default function Reports() {
           </div>
         </div>
       </section>
+
+      {/* PDF Viewer Modal */}
+      {selectedReport && (
+        <div
+          className="fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex flex-col"
+          onClick={() => setSelectedReport(null)}
+        >
+          <div className="flex items-center justify-between p-4 border-b border-border">
+            <span className="font-mono text-xs text-txtFaint tracking-widest uppercase">
+              PDF Viewer
+            </span>
+            <button
+              className="w-10 h-10 border border-border flex items-center justify-center text-white hover:text-gold hover:border-gold transition-colors"
+              onClick={() => setSelectedReport(null)}
+            >
+              <X size={20} />
+            </button>
+          </div>
+          <div className="flex-1 p-4 overflow-hidden" onClick={(e) => e.stopPropagation()}>
+            <iframe
+              src={selectedReport}
+              className="w-full h-full border border-border bg-white"
+              title="PDF Report Viewer"
+            />
+          </div>
+        </div>
+      )}
     </div>
   )
 }
