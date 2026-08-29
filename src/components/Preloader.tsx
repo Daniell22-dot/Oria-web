@@ -6,8 +6,8 @@ export default function Preloader() {
 
   useEffect(() => {
     const letters = ['O', 'R', 'I', 'A']
-    const PACE = 2400
-    const HOLD = 3000
+    const PACE = 2000
+    const HOLD = 2000
     const timers: ReturnType<typeof setTimeout>[] = []
 
     letters.forEach((_, i) => {
