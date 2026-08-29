@@ -142,6 +142,87 @@ export default function Home() {
         </div>
       </section>
 
+      {/* SCREENSHOTS PREVIEW */}
+      <section className="py-24 bg-black border-t border-border">
+        <div className="mx-auto max-w-7xl px-6">
+          <div className="text-center mb-16">
+            <span className="font-mono text-xs tracking-[0.2em] uppercase text-gold block mb-4">
+              Mobile Experience
+            </span>
+            <h2 className="font-display font-bold text-2xl sm:text-3xl lg:text-4xl uppercase tracking-tight">
+              See the app in
+              <span className="text-gold">action.</span>
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+            {[
+              { src: '/Assests/Images/Sample_Mobile_Screenshots/Chama_UI.jpeg', alt: 'Chama UI' },
+              { src: '/Assests/Images/Sample_Mobile_Screenshots/Equity_screen.jpeg', alt: 'Equity Screen' },
+              { src: '/Assests/Images/Sample_Mobile_Screenshots/AI.jpeg', alt: 'AI Assistant' },
+              { src: '/Assests/Images/Sample_Mobile_Screenshots/Requestig_loan.jpeg', alt: 'Requesting Loan' },
+              { src: '/Assests/Images/Sample_Mobile_Screenshots/Chama_My statement.jpeg', alt: 'My Statement' },
+              { src: '/Assests/Images/Sample_Mobile_Screenshots/Admin action wether to approve a loan.jpeg', alt: 'Admin Loan Approval' },
+              { src: '/Assests/Images/Sample_Mobile_Screenshots/Chama ui_declaring dividend.jpeg', alt: 'Declaring Dividend' },
+              { src: '/Assests/Images/Sample_Mobile_Screenshots/Withdraw_share capital.jpeg', alt: 'Withdraw Share Capital' },
+            ].map((shot, idx) => (
+              <Link
+                key={idx}
+                to="/screenshots"
+                className="group relative bg-dark-card border border-border overflow-hidden hover:border-gold/40 transition-all duration-200"
+              >
+                <div className="absolute top-0 left-0 right-0 h-[3px] bg-gold/0 group-hover:bg-gold transition-colors" />
+                <div className="aspect-[9/16] bg-black flex items-center justify-center p-2">
+                  <img
+                    src={shot.src}
+                    alt={shot.alt}
+                    className="max-w-full max-h-full object-contain"
+                    loading="lazy"
+                  />
+                </div>
+              </Link>
+            ))}
+          </div>
+
+          <div className="text-center mt-12">
+            <Link
+              to="/screenshots"
+              className="inline-flex items-center gap-2 text-gold font-display font-bold text-sm tracking-wider uppercase hover:text-gold-light transition-colors"
+            >
+              View all screenshots
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* REPORTS CTA */}
+      <section className="py-24 bg-black border-t border-border">
+        <div className="mx-auto max-w-7xl px-6">
+          <div className="card-soft p-8 md:p-12 text-center">
+            <span className="font-mono text-xs tracking-[0.2em] uppercase text-gold block mb-4">
+              Documentation
+            </span>
+            <h2 className="font-display font-bold text-2xl sm:text-3xl lg:text-4xl uppercase tracking-tight mb-6">
+              Real user
+              <span className="text-gold">reports.</span>
+            </h2>
+            <p className="text-text-muted text-lg max-w-xl mx-auto mb-10">
+              Transparent, detailed, and ready to share. Download sample reports generated directly from the ORIA app.
+            </p>
+            <div className="flex flex-wrap justify-center gap-4">
+              <Link
+                to="/reports"
+                className="inline-flex items-center gap-2 bg-gold text-black px-8 py-4 font-display font-bold text-sm tracking-wider uppercase hover:bg-gold-light transition-colors"
+              >
+                View Reports
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* CTA */}
       <section className="py-24 border-t border-border bg-gradient-to-b from-black to-maroon/10">
         <div className="mx-auto max-w-7xl px-6 text-center">
