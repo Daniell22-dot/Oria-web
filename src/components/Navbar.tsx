@@ -5,6 +5,7 @@ const navLinks = [
   { to: '/features', label: 'Features' },
   { to: '/screenshots', label: 'Screenshots' },
   { to: '/reports', label: 'Reports' },
+  { to: '/legal', label: 'Legal' },
   { to: '/about', label: 'About' },
   { to: '/contact', label: 'Contact' },
 ]
