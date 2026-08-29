@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { FileText, X, ChevronRight } from 'lucide-react'
 import mammoth from 'mammoth'
 
@@ -26,8 +26,8 @@ export default function Legal() {
     setHtmlContent('')
     try {
       const response = await fetch(`/Legal/${encodeURIComponent(filename)}`)
-      const blob = await response.blob()
-      const result = await mammoth.convertToHtml({ blob })
+      const arrayBuffer = await response.arrayBuffer()
+      const result = await mammoth.convertToHtml({ arrayBuffer })
       setHtmlContent(result.value)
     } catch (e) {
       setHtmlContent('<p style="color: #ff5a5f;">Failed to load document. Please try again later.</p>')
