@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+@theme {
+  --color-maroon: #6B1D2D;
+  --color-maroon-light: #8B2D3D;
+  --color-gold: #D4AF37;
+  --color-gold-dark: #B4941A;
+  --color-gold-light: #E8C84A;
+  --color-black: #0A0A0A;
+  --color-dark-card: #141414;
+  --color-surface: #1E1E1E;
+  --color-surface-hover: #252525;
+  --color-border: #2A2A2A;
+  --color-border-light: #333333;
+  --color-text: #FFFFFF;
+  --color-text-muted: #9CA3AF;
+  --color-neon: #D4AF37;
+  --color-neon-blue: #0057b8;
+  --color-neon-red: #ff5a5f;
+  --font-family-display: "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-family-mono: "JetBrains Mono", "Cascadia Code", "Consolas", monospace;
+  --font-family-body: "Inter", "Segoe UI", system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-black);
+  color: var(--color-text);
+  font-family: var(--font-family-body);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: var(--color-gold);
+  color: black;
+}
