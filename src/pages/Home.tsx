@@ -2,9 +2,9 @@ import { Link } from 'react-router-dom'
 import { TrendingUp, Wallet, Shield, BarChart3, ArrowRight } from 'lucide-react'
 
 const stats = [
-  { label: 'Total Users', value: '12,400+' },
-  { label: 'Transactions', value: '2.1M+' },
-  { label: 'Loans Funded', value: '$4.5M' },
+  { label: 'Total Users', value: '5' },
+  { label: 'Transactions', value: 'KSh 2.1M+' },
+  { label: 'Loans Funded', value: 'KSh 4.5M' },
   { label: 'Savings Rate', value: '94.2%' },
 ]
 
@@ -29,6 +29,26 @@ const features = [
     title: 'Wealth Analytics',
     description: 'Visualize your financial health with detailed reports and predictive analytics.',
   },
+]
+
+const reviewers = [
+  'Alexander Kaka',
+  'Wonder',
+  'Me',
+  'Joe',
+  'GM',
+  'A friend in Church',
+]
+
+const homeScreenshots = [
+  { src: '/Assests/Images/Sample_Mobile_Screenshots/Chama_UI.jpeg', alt: 'Chama UI', desc: 'Main dashboard of an active chama showing total contributions, member count, and recent activity timeline for the "Crackers" investment group.' },
+  { src: '/Assests/Images/Sample_Mobile_Screenshots/Equity_screen.jpeg', alt: 'Equity Screen', desc: 'Individual equity tracker displaying total invested amount, current portfolio value, unrealized gains or losses, and percentage growth across all assets.' },
+  { src: '/Assests/Images/Sample_Mobile_Screenshots/AI.jpeg', alt: 'AI Assistant', desc: 'AI-powered financial assistant analyzing your spending patterns. Get personalized budget recommendations, savings goals, and investment suggestions based on your transaction history.' },
+  { src: '/Assests/Images/Sample_Mobile_Screenshots/Requestig_loan.jpeg', alt: 'Requesting Loan', desc: 'Loan request form with dynamic amount validation. Select loan purpose, choose repayment period, and see instant eligibility feedback based on your chama history and credit score.' },
+  { src: '/Assests/Images/Sample_Mobile_Screenshots/Chama_My statement.jpeg', alt: 'My Statement', desc: 'Personal chama statement showing your contribution history, dividend earnings, share capital balance, and projected returns over time with downloadable PDF export.' },
+  { src: '/Assests/Images/Sample_Mobile_Screenshots/Admin action wether to approve a loan.jpeg', alt: 'Admin Loan Approval', desc: 'Admin loan approval panel. Review borrower details, creditworthiness indicators, chama standing, and approve or reject with one tap.' },
+  { src: '/Assests/Images/Sample_Mobile_Screenshots/Chama ui_declaring dividend.jpeg', alt: 'Declaring Dividend', desc: 'Chairperson declaring dividends for the group. Review total surplus, calculate per-member payouts, and broadcast the declaration to all members instantly.' },
+  { src: '/Assests/Images/Sample_Mobile_Screenshots/Withdraw_share capital.jpeg', alt: 'Withdraw Share Capital', desc: 'Withdraw share capital flow. Enter amount, confirm withdrawal method via M-Pesa or bank, and track real-time processing status with instant notifications.' },
 ]
 
 export default function Home() {
@@ -96,6 +116,28 @@ export default function Home() {
         </div>
       </section>
 
+      {/* MARQUEE / REVIEWS */}
+      <section className="border-b border-border bg-black overflow-hidden py-6">
+        <div className="relative w-full overflow-hidden">
+          <div className="flex animate-marquee-ltr">
+            {[...reviewers, ...reviewers].map((name, i) => (
+              <span
+                key={i}
+                className="inline-flex items-center gap-3 mx-8 whitespace-nowrap"
+              >
+                <span className="w-2 h-2 bg-gold rounded-full flex-shrink-0" />
+                <span className="font-display font-bold text-sm text-white uppercase tracking-wider">
+                  {name}
+                </span>
+                <span className="font-mono text-xs text-txtFaint uppercase tracking-widest">
+                  Verified User
+                </span>
+              </span>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* FEATURES */}
       <section className="py-24 bg-black">
         <div className="mx-auto max-w-7xl px-6">
@@ -156,16 +198,7 @@ export default function Home() {
           </div>
 
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-            {[
-              { src: '/Assests/Images/Sample_Mobile_Screenshots/Chama_UI.jpeg', alt: 'Chama UI' },
-              { src: '/Assests/Images/Sample_Mobile_Screenshots/Equity_screen.jpeg', alt: 'Equity Screen' },
-              { src: '/Assests/Images/Sample_Mobile_Screenshots/AI.jpeg', alt: 'AI Assistant' },
-              { src: '/Assests/Images/Sample_Mobile_Screenshots/Requestig_loan.jpeg', alt: 'Requesting Loan' },
-              { src: '/Assests/Images/Sample_Mobile_Screenshots/Chama_My statement.jpeg', alt: 'My Statement' },
-              { src: '/Assests/Images/Sample_Mobile_Screenshots/Admin action wether to approve a loan.jpeg', alt: 'Admin Loan Approval' },
-              { src: '/Assests/Images/Sample_Mobile_Screenshots/Chama ui_declaring dividend.jpeg', alt: 'Declaring Dividend' },
-              { src: '/Assests/Images/Sample_Mobile_Screenshots/Withdraw_share capital.jpeg', alt: 'Withdraw Share Capital' },
-            ].map((shot, idx) => (
+            {homeScreenshots.map((shot, idx) => (
               <Link
                 key={idx}
                 to="/screenshots"
@@ -179,6 +212,11 @@ export default function Home() {
                     className="max-w-full max-h-full object-contain"
                     loading="lazy"
                   />
+                </div>
+                <div className="p-3 border-t border-border">
+                  <p className="font-mono text-[10px] text-txtFaint tracking-wider uppercase leading-tight">
+                    {shot.desc}
+                  </p>
                 </div>
               </Link>
             ))}
@@ -208,14 +246,14 @@ export default function Home() {
               <span className="text-gold">reports.</span>
             </h2>
             <p className="text-text-muted text-lg max-w-xl mx-auto mb-10">
-              Transparent, detailed, and ready to share. Download sample reports generated directly from the ORIA app.
+              Transparent, detailed, and ready to share. Review sample reports generated directly from the ORIA app.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
               <Link
                 to="/reports"
                 className="inline-flex items-center gap-2 bg-gold text-black px-8 py-4 font-display font-bold text-sm tracking-wider uppercase hover:bg-gold-light transition-colors"
               >
-                View Reports
+                Read Reports
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
