@@ -14,7 +14,7 @@ export default function Navbar() {
   const location = useLocation()
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-black/70 backdrop-blur-xl border-b border-border">
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-surface-elevated border-b border-border">
       <div className="mx-auto max-w-7xl flex items-center justify-between px-6 h-[72px]">
         <Link to="/" className="flex items-center gap-3">
           <div className="w-9 h-9 flex items-center justify-center">
@@ -24,7 +24,7 @@ export default function Navbar() {
             <span className="font-display font-bold text-sm tracking-[0.15em] uppercase">
               ORIA
             </span>
-            <span className="font-mono text-[10px] text-text-muted tracking-widest uppercase">
+            <span className="font-mono text-[10px] text-text-secondary tracking-widest uppercase">
               Finance · Reimagined
             </span>
           </div>
@@ -38,7 +38,7 @@ export default function Navbar() {
               className={`text-xs font-display font-semibold tracking-[0.1em] uppercase transition-colors ${
                 location.pathname === link.to
                   ? 'text-text'
-                  : 'text-text-muted hover:text-text'
+                  : 'text-text-secondary hover:text-text'
               }`}
             >
               {link.label}
@@ -46,7 +46,7 @@ export default function Navbar() {
           ))}
           <Link
             to="/contact"
-            className="ml-2 bg-gold text-black px-5 py-2.5 text-xs font-display font-bold tracking-wider uppercase hover:bg-gold-light transition-colors"
+            className="ml-2 bg-gold text-background px-5 py-2.5 text-xs font-display font-bold tracking-wider uppercase hover:bg-gold-light transition-colors"
           >
             Get Started
           </Link>
