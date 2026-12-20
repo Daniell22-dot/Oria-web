@@ -91,7 +91,6 @@ body {
 .pl-word .pld.filled {
   opacity: 1;
   transform: translateY(0);
-  text-shadow: 0 0 22px var(--color-gold);
 }
 
 .pl-glow {
