@@ -60,7 +60,7 @@ export default function Features() {
             <br />
             <span className="text-gold">incredible simplicity.</span>
           </h1>
-          <p className="text-text-muted text-lg max-w-2xl">
+          <p className="text-text-secondary text-lg max-w-2xl">
             ORIA combines the full spectrum of personal finance into one elegant platform.
             Every feature designed with purpose, every interaction crafted for clarity.
           </p>
@@ -68,7 +68,7 @@ export default function Features() {
       </section>
 
       {/* STATS */}
-      <section className="border-b border-border bg-black">
+      <section className="border-b border-border bg-surface-elevated">
         <div className="mx-auto max-w-7xl px-6 py-16">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
             {stats.map((stat) => (
@@ -76,7 +76,7 @@ export default function Features() {
                 <div className="font-display font-bold text-3xl sm:text-4xl text-gold mb-2">
                   {stat.value}
                 </div>
-                <div className="font-mono text-xs tracking-[0.15em] uppercase text-text-muted">
+                <div className="font-mono text-xs tracking-[0.15em] uppercase text-text-secondary">
                   {stat.label}
                 </div>
               </div>
@@ -86,7 +86,7 @@ export default function Features() {
       </section>
 
       {/* CAPABILITIES */}
-      <section className="py-24 bg-black">
+      <section className="py-24 bg-surface-elevated">
         <div className="mx-auto max-w-7xl px-6">
           {capabilities.map((cap, idx) => (
             <div key={cap.category} className={idx > 0 ? 'mt-20' : ''}>
@@ -102,12 +102,12 @@ export default function Features() {
                 {cap.items.map((item) => (
                   <div
                     key={item.name}
-                    className="bg-dark-card border border-border p-6 hover:border-gold/40 transition-colors"
+                    className="bg-surface-elevated border border-border p-6 hover:border-gold/40 transition-colors"
                   >
                     <h3 className="font-display font-bold text-sm tracking-wider uppercase mb-2">
                       {item.name}
                     </h3>
-                    <p className="text-text-muted text-sm leading-relaxed">
+                    <p className="text-text-secondary text-sm leading-relaxed">
                       {item.desc}
                     </p>
                   </div>
@@ -119,17 +119,17 @@ export default function Features() {
       </section>
 
       {/* CTA */}
-      <section className="py-24 border-t border-border bg-gradient-to-b from-black to-maroon/10">
+      <section className="py-24 border-t border-border bg-surface-elevated">
         <div className="mx-auto max-w-7xl px-6 text-center">
           <h2 className="font-display font-bold text-2xl sm:text-3xl lg:text-4xl uppercase tracking-tight mb-6">
             See ORIA in action
           </h2>
-          <p className="text-text-muted text-lg max-w-xl mx-auto mb-10">
+          <p className="text-text-secondary text-lg max-w-xl mx-auto mb-10">
             Experience the full platform. No credit card required.
           </p>
           <Link
             to="/contact"
-            className="inline-flex items-center gap-2 bg-gold text-black px-10 py-4 font-display font-bold text-sm tracking-wider uppercase hover:bg-gold-light transition-colors"
+            className="inline-flex items-center gap-2 bg-gold text-background px-10 py-4 font-display font-bold text-sm tracking-wider uppercase hover:bg-gold-light transition-colors"
           >
             Start Free Trial
             <ArrowRight className="w-4 h-4" />
