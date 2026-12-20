@@ -26,7 +26,7 @@ const footerLinks = [
 
 export default function Footer() {
   return (
-    <footer className="bg-black border-t border-border pt-16 pb-10">
+    <footer className="bg-surface-elevated border-t border-border pt-16 pb-10">
       <div className="mx-auto max-w-7xl px-6">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
           <div className="lg:col-span-1">
@@ -38,7 +38,7 @@ export default function Footer() {
                 ORIA
               </span>
             </Link>
-            <p className="text-text-muted text-sm leading-relaxed">
+            <p className="text-text-secondary text-sm leading-relaxed">
               Smart finance for everyone. Track expenses, grow investments, manage loans, and build wealth — together.
             </p>
           </div>
@@ -53,7 +53,7 @@ export default function Footer() {
                   <li key={link.label}>
                     <Link
                       to={link.to}
-                      className="text-text-muted text-sm hover:text-gold transition-colors"
+                      className="text-text-secondary text-sm hover:text-gold transition-colors"
                     >
                       {link.label}
                     </Link>
@@ -65,7 +65,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-16 pt-8 border-t border-border flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-text-muted text-xs tracking-wider uppercase">
+          <p className="text-text-secondary text-xs tracking-wider uppercase">
             © {new Date().getFullYear()} ORIA Finance. All rights reserved.
           </p>
           <p className="font-mono text-xs text-gold">
