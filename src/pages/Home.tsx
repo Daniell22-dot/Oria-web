@@ -56,18 +56,18 @@ export default function Home() {
     <div>
       {/* HERO */}
       <section className="relative min-h-screen flex items-center overflow-hidden pt-[72px]">
-        <div className="absolute inset-0 bg-gradient-to-br from-maroon/20 via-black to-black" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_rgba(212,175,55,0.08),_transparent_50%)]" />
+        <div className="absolute inset-0 bg-gradient-to-br from-background/20 via-background to-background" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_rgba(197,164,109,0.08),_transparent_50%)]" />
 
         {/* Grid overlay */}
         <div className="absolute inset-0 opacity-[0.03]" style={{
-          backgroundImage: 'linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px)',
+          backgroundImage: 'linear-gradient(rgba(245,243,239,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(245,243,239,0.1) 1px, transparent 1px)',
           backgroundSize: '60px 60px'
         }} />
 
         <div className="relative mx-auto max-w-7xl px-6 py-20">
           <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 border border-border bg-surface/50 mb-8">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 border border-border bg-surface-elevated mb-8">
               <span className="w-2 h-2 bg-gold rounded-full animate-pulse" />
               <span className="font-mono text-xs tracking-[0.2em] uppercase text-gold">
                 Live platform metrics
@@ -80,7 +80,7 @@ export default function Home() {
               <span className="text-gold">made simple.</span>
             </h1>
 
-            <p className="text-text-muted text-lg sm:text-xl max-w-xl mb-10 leading-relaxed">
+            <p className="text-text-secondary text-lg sm:text-xl max-w-xl mb-10 leading-relaxed">
               ORIA brings together expenses, investments, loans, and savings in one powerful platform.
               Built for the modern African who refuses to choose between tradition and innovation.
             </p>
@@ -88,14 +88,14 @@ export default function Home() {
             <div className="flex flex-wrap gap-4">
               <Link
                 to="/contact"
-                className="inline-flex items-center gap-2 bg-gold text-black px-8 py-4 font-display font-bold text-sm tracking-wider uppercase hover:bg-gold-light transition-colors"
+                className="inline-flex items-center gap-2 bg-gold text-background px-8 py-4 font-display font-bold text-sm tracking-wider uppercase hover:bg-gold-light transition-colors"
               >
                 Get Started
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
                 to="/features"
-                className="inline-flex items-center gap-2 border border-border text-text px-8 py-4 font-display font-bold text-sm tracking-wider uppercase hover:bg-surface hover:border-border-light transition-colors"
+                className="inline-flex items-center gap-2 border border-border text-text-secondary px-8 py-4 font-display font-bold text-sm tracking-wider uppercase hover:bg-surface-elevated hover:border-border-light transition-colors"
               >
                 Explore Features
               </Link>
@@ -105,7 +105,7 @@ export default function Home() {
       </section>
 
       {/* STATS */}
-      <section className="border-y border-border bg-black">
+      <section className="border-y border-border bg-surface-elevated">
         <div className="mx-auto max-w-7xl px-6 py-16">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
             {stats.map((stat) => (
@@ -113,7 +113,7 @@ export default function Home() {
                 <div className="font-display font-bold text-3xl sm:text-4xl text-gold mb-2">
                   {stat.value}
                 </div>
-                <div className="font-mono text-xs tracking-[0.15em] uppercase text-text-muted">
+                <div className="font-mono text-xs tracking-[0.15em] uppercase text-text-secondary">
                   {stat.label}
                 </div>
               </div>
@@ -123,7 +123,7 @@ export default function Home() {
       </section>
 
       {/* MARQUEE / REVIEWS */}
-      <section className="border-b border-border bg-black overflow-hidden py-6">
+      <section className="border-b border-border bg-surface-elevated overflow-hidden py-6">
         <div className="relative w-full overflow-hidden">
           <div className="flex animate-marquee-ltr">
             {[...testimonials, ...testimonials].map((t, i) => (
@@ -132,10 +132,10 @@ export default function Home() {
                 className="inline-flex items-center gap-3 mx-8 whitespace-nowrap"
               >
                 <span className="w-2 h-2 bg-gold rounded-full flex-shrink-0" />
-                <span className="font-display font-bold text-sm text-white uppercase tracking-wider">
+                <span className="font-display font-bold text-sm text-text uppercase tracking-wider">
                   {t.name}
                 </span>
-                <span className="font-mono text-xs text-txt-faint uppercase tracking-widest">
+                <span className="font-mono text-xs text-text-secondary uppercase tracking-widest">
                   {t.text}
                 </span>
               </span>
@@ -145,7 +145,7 @@ export default function Home() {
       </section>
 
       {/* FEATURES */}
-      <section className="py-24 bg-black">
+      <section className="py-24 bg-surface-elevated">
         <div className="mx-auto max-w-7xl px-6">
           <div className="text-center mb-16">
             <span className="font-mono text-xs tracking-[0.2em] uppercase text-gold block mb-4">
@@ -162,7 +162,7 @@ export default function Home() {
             {features.map((feature) => (
               <div
                 key={feature.title}
-                className="group relative bg-dark-card border border-border p-7 hover:border-gold/40 transition-all duration-200"
+                className="group relative bg-surface-elevated border border-border p-7 hover:border-gold/40 transition-all duration-200"
               >
                 <div className="absolute top-0 left-0 right-0 h-[3px] bg-gold/0 group-hover:bg-gold transition-colors" />
                 <div className="w-11 h-11 border border-border flex items-center justify-center text-gold mb-5 group-hover:border-gold transition-colors">
@@ -171,7 +171,7 @@ export default function Home() {
                 <h3 className="font-display font-bold text-sm tracking-wider uppercase mb-3">
                   {feature.title}
                 </h3>
-                <p className="text-text-muted text-sm leading-relaxed">
+                <p className="text-text-secondary text-sm leading-relaxed">
                   {feature.description}
                 </p>
               </div>
@@ -191,7 +191,7 @@ export default function Home() {
       </section>
 
       {/* SCREENSHOTS PREVIEW */}
-      <section className="py-24 bg-black border-t border-border">
+      <section className="py-24 bg-surface-elevated border-t border-border">
         <div className="mx-auto max-w-7xl px-6">
           <div className="text-center mb-16">
             <span className="font-mono text-xs tracking-[0.2em] uppercase text-gold block mb-4">
@@ -208,10 +208,10 @@ export default function Home() {
               <Link
                 key={idx}
                 to="/screenshots"
-                className="group relative bg-dark-card border border-border overflow-hidden hover:border-gold/40 transition-all duration-200"
+                className="group relative bg-surface-elevated border border-border overflow-hidden hover:border-gold/40 transition-all duration-200"
               >
                 <div className="absolute top-0 left-0 right-0 h-[3px] bg-gold/0 group-hover:bg-gold transition-colors" />
-                <div className="aspect-[9/16] bg-black flex items-center justify-center p-2">
+                <div className="aspect-[9/16] bg-background flex items-center justify-center p-2">
                   <img
                     src={shot.src}
                     alt={shot.alt}
@@ -220,7 +220,7 @@ export default function Home() {
                   />
                 </div>
                 <div className="p-3 border-t border-border">
-                  <p className="font-mono text-[10px] text-txt-faint tracking-wider uppercase leading-tight">
+                  <p className="font-mono text-[10px] text-text-secondary tracking-wider uppercase leading-tight">
                     {shot.desc}
                   </p>
                 </div>
@@ -241,7 +241,7 @@ export default function Home() {
       </section>
 
       {/* REPORTS CTA */}
-      <section className="py-24 bg-black border-t border-border">
+      <section className="py-24 bg-surface-elevated border-t border-border">
         <div className="mx-auto max-w-7xl px-6">
           <div className="card-soft p-8 md:p-12 text-center">
             <span className="font-mono text-xs tracking-[0.2em] uppercase text-gold block mb-4">
@@ -251,13 +251,13 @@ export default function Home() {
               Real user
               <span className="text-gold">reports.</span>
             </h2>
-            <p className="text-text-muted text-lg max-w-xl mx-auto mb-10">
+            <p className="text-text-secondary text-lg max-w-xl mx-auto mb-10">
               Transparent, detailed, and ready to share. Review sample reports generated directly from the ORIA app.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
               <Link
                 to="/reports"
-                className="inline-flex items-center gap-2 bg-gold text-black px-8 py-4 font-display font-bold text-sm tracking-wider uppercase hover:bg-gold-light transition-colors"
+                className="inline-flex items-center gap-2 bg-gold text-background px-8 py-4 font-display font-bold text-sm tracking-wider uppercase hover:bg-gold-light transition-colors"
               >
                 Read Reports
                 <ArrowRight className="w-4 h-4" />
@@ -268,17 +268,17 @@ export default function Home() {
       </section>
 
       {/* CTA */}
-      <section className="py-24 border-t border-border bg-gradient-to-b from-black to-maroon/10">
+      <section className="py-24 border-t border-border bg-surface-elevated">
         <div className="mx-auto max-w-7xl px-6 text-center">
           <h2 className="font-display font-bold text-2xl sm:text-3xl lg:text-4xl uppercase tracking-tight mb-6">
             Ready to take control?
           </h2>
-          <p className="text-text-muted text-lg max-w-xl mx-auto mb-10">
+          <p className="text-text-secondary text-lg max-w-xl mx-auto mb-10">
             Join thousands of users already building wealth with ORIA. Start your journey today.
           </p>
           <Link
             to="/contact"
-            className="inline-flex items-center gap-2 bg-gold text-black px-10 py-4 font-display font-bold text-sm tracking-wider uppercase hover:bg-gold-light transition-colors"
+            className="inline-flex items-center gap-2 bg-gold text-background px-10 py-4 font-display font-bold text-sm tracking-wider uppercase hover:bg-gold-light transition-colors"
           >
             Get Started Now
             <ArrowRight className="w-4 h-4" />
