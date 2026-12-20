@@ -21,7 +21,7 @@ export default function Legal() {
       const result = await mammoth.convertToHtml({ arrayBuffer })
       setHtmlContent(result.value)
     } catch (e) {
-      setHtmlContent('<p style="color: #ff5a5f;">Failed to load document. Please try again later.</p>')
+      setHtmlContent('<p style="color: var(--color-error);">Failed to load document. Please try again later.</p>')
     } finally {
       setLoading(false)
     }
@@ -43,34 +43,34 @@ export default function Legal() {
             Policies &
             <span className="text-gold">rules.</span>
           </h1>
-          <p className="text-text-muted text-lg max-w-2xl">
+          <p className="text-text-secondary text-lg max-w-2xl">
             Transparency is at our core. Read our policies, guidelines, and terms — all in one place.
           </p>
         </div>
       </section>
 
-      <section className="py-24 bg-black">
+      <section className="py-24 bg-surface-elevated">
         <div className="mx-auto max-w-7xl px-6">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
             <div className="lg:col-span-1">
               <div className="card-soft p-0 overflow-hidden sticky top-24">
                 <div className="p-4 border-b border-border">
-                  <h2 className="font-display font-bold text-xs text-white uppercase tracking-wider">
+                  <h2 className="font-display font-bold text-xs text-text uppercase tracking-wider">
                     Documents
                   </h2>
                 </div>
-                <div className="divide-y divide-hairline">
+                <div className="divide-y divide-divide">
                   {legalFiles.map((doc) => (
                     <button
                       key={doc.file}
                       onClick={() => handleSelect(doc.file)}
-                      className={`w-full text-left px-4 py-3 flex items-center gap-3 hover:bg-glass-soft transition-colors ${
-                        selectedDoc === doc.file ? 'bg-glass-soft border-l-2 border-gold' : 'border-l-2 border-transparent'
+                      className={`w-full text-left px-4 py-3 flex items-center gap-3 hover:bg-surface transition-colors ${
+                        selectedDoc === doc.file ? 'border-l-2 border-gold' : 'border-l-2 border-transparent'
                       }`}
                     >
-                      <FileText size={16} className="text-txt-faint flex-shrink-0" />
-                      <span className="text-sm text-white font-medium truncate">{doc.name}</span>
-                      <ChevronRight size={14} className="text-txt-faint ml-auto flex-shrink-0" />
+                      <FileText size={16} className="text-text-secondary flex-shrink-0" />
+                      <span className="text-sm text-text font-medium truncate">{doc.name}</span>
+                      <ChevronRight size={14} className="text-text-secondary ml-auto flex-shrink-0" />
                     </button>
                   ))}
                 </div>
@@ -81,13 +81,13 @@ export default function Legal() {
               <div className="card-soft min-h-[600px] flex flex-col">
                 {selectedDoc ? (
                   <>
-                    <div className="flex items-center justify-between p-4 border-b border-border">
-                      <h3 className="font-display font-bold text-sm text-white uppercase tracking-wider">
+                    <div className="flex items-center justify-between p-4 border-b border-divide">
+                      <h3 className="font-display font-bold text-sm text-text uppercase tracking-wider">
                         {legalFiles.find(d => d.file === selectedDoc)?.name}
                       </h3>
                       <button
                         onClick={() => { setSelectedDoc(null); setHtmlContent('') }}
-                        className="w-8 h-8 border border-border flex items-center justify-center text-txt-faint hover:text-gold hover:border-gold transition-colors"
+                        className="w-8 h-8 border border-divide flex items-center justify-center text-text-secondary hover:text-gold hover:border-gold transition-colors"
                       >
                         <X size={16} />
                       </button>
@@ -101,7 +101,7 @@ export default function Legal() {
                         </div>
                       ) : (
                         <div
-                          className="prose prose-invert max-w-none text-sm leading-relaxed"
+                          className="prose prose-invert dark max-w-none text-sm leading-relaxed"
                           dangerouslySetInnerHTML={{ __html: htmlContent }}
                         />
                       )}
@@ -110,8 +110,8 @@ export default function Legal() {
                 ) : (
                   <div className="flex-1 flex items-center justify-center text-center p-8">
                     <div>
-                      <FileText className="text-txt-faint mx-auto mb-4 opacity-30" size={48} />
-                      <p className="text-txt-faint text-sm">Select a document from the list to read it here.</p>
+                      <FileText className="text-text-secondary mx-auto mb-4 opacity-30" size={48} />
+                      <p className="text-text-secondary text-sm">Select a document from the list to read it here.</p>
                     </div>
                   </div>
                 )}
