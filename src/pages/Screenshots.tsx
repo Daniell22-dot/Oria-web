@@ -81,7 +81,8 @@ const screenshots = [
     desc: 'Clear notification screen when a user tries to borrow more than their approved limit. Displays your current available limit, total outstanding loans, credit utilization percentage, and suggests concrete alternatives like requesting a smaller amount or consolidating existing loans.',
   },
   {
-    src: '/Assests/Images/Sample_Mobile_Screenshots/Chama_UI_When you try to borrow amount not achieved by the sacco or simply the amount balance Insufficient funds.jpeg', alt: 'Insufficient Funds',
+    src: '/Assests/Images/Sample_Mobile_Screenshots/Chama_UI_When you try to borrow amount not achieved by the sacco or simply the amount balance Insufficient funds.jpeg',
+    alt: 'Insufficient Funds',
     title: 'Insufficient Group Funds',
     desc: 'Error screen triggered when the chama\'s pooled funds cannot cover the requested loan amount. Shows the current available group balance, the requested amount, the shortfall, and suggests waiting for the next contribution cycle or requesting a smaller loan.',
   },
@@ -101,23 +102,23 @@ export default function Screenshots() {
             App
             <span className="text-gold">screenshots.</span>
           </h1>
-          <p className="text-text-muted text-lg max-w-2xl">
+          <p className="text-text-secondary text-lg max-w-2xl">
             Explore the ORIA mobile app interface in detail. Every screen is designed for clarity, speed, and trust — from chama management and loan approvals to AI-powered financial insights.
           </p>
         </div>
       </section>
 
-      <section className="py-24 bg-black">
+      <section className="py-24 bg-surface-elevated">
         <div className="mx-auto max-w-7xl px-6">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {screenshots.map((shot, idx) => (
               <div
                 key={idx}
-                className="group relative bg-dark-card border border-border overflow-hidden cursor-pointer hover:border-gold/40 transition-all duration-200"
+                className="group relative bg-surface-elevated border border-divide overflow-hidden cursor-pointer hover:border-gold/40 transition-all duration-200"
                 onClick={() => setSelected(shot.src)}
               >
                 <div className="absolute top-0 left-0 right-0 h-[3px] bg-gold/0 group-hover:bg-gold transition-colors" />
-                <div className="aspect-[9/16] sm:aspect-[3/4] bg-black flex items-center justify-center p-4">
+                <div className="aspect-[9/16] sm:aspect-[3/4] bg-background flex items-center justify-center p-4">
                   <img
                     src={shot.src}
                     alt={shot.alt}
@@ -125,11 +126,11 @@ export default function Screenshots() {
                     loading="lazy"
                   />
                 </div>
-                <div className="p-4 border-t border-border">
-                  <p className="font-display font-bold text-xs text-white uppercase tracking-wider mb-1">
+                <div className="p-4 border-t border-divide">
+                  <p className="font-display font-bold text-xs text-text uppercase tracking-wider mb-1">
                     {shot.title}
                   </p>
-                  <p className="text-txt-dim text-xs leading-relaxed line-clamp-3">
+                  <p className="text-text-secondary text-xs leading-relaxed line-clamp-3">
                     {shot.desc}
                   </p>
                 </div>
@@ -147,11 +148,11 @@ export default function Screenshots() {
       {/* Lightbox */}
       {selected && (
         <div
-          className="fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-surface-elevated/90 backdrop-blur-sm flex items-center justify-center p-4"
           onClick={() => setSelected(null)}
         >
           <button
-            className="absolute top-4 right-4 w-10 h-10 border border-border flex items-center justify-center text-white hover:text-gold hover:border-gold transition-colors"
+            className="absolute top-4 right-4 w-10 h-10 border border-divide flex items-center justify-center text-text-secondary hover:text-gold hover:border-gold transition-colors"
             onClick={() => setSelected(null)}
           >
             <X size={20} />
@@ -160,7 +161,7 @@ export default function Screenshots() {
             <img
               src={selected}
               alt="Screenshot preview"
-              className="max-w-full max-h-[85vh] object-contain border border-border"
+              className="max-w-full max-h-[85vh] object-contain border border-divide"
             />
           </div>
         </div>
