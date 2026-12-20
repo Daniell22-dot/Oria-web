@@ -28,7 +28,7 @@ export default function About() {
             <br />
             <span className="text-gold">next generation.</span>
           </h1>
-          <p className="text-text-muted text-lg max-w-2xl">
+          <p className="text-text-secondary text-lg max-w-2xl">
             ORIA was founded in 2023 with a clear mission: democratize access to modern financial tools
             across Africa. We saw a gap between traditional banking and digital innovation, and we decided
             to bridge it.
@@ -37,7 +37,7 @@ export default function About() {
       </section>
 
       {/* VALUES */}
-      <section className="py-24 bg-black">
+      <section className="py-24 bg-surface-elevated">
         <div className="mx-auto max-w-7xl px-6">
           <div className="text-center mb-16">
             <span className="font-mono text-xs tracking-[0.2em] uppercase text-gold block mb-4">
@@ -54,13 +54,13 @@ export default function About() {
             {values.map((value) => (
               <div
                 key={value.title}
-                className="bg-dark-card border border-border p-7 hover:border-gold/40 transition-colors"
+                className="bg-surface-elevated border border-border p-7 hover:border-gold/40 transition-colors"
               >
                 <div className="absolute top-0 left-0 right-0 h-[3px] bg-gold/0 group-hover:bg-gold transition-colors" />
-                <h3 className="font-display font-bold text-sm tracking-wider uppercase mb-3 text-gold">
+                <h3 className="font-display font-bold text-sm tracking-wider uppercase mb-3 text-text">
                   {value.title}
                 </h3>
-                <p className="text-text-muted text-sm leading-relaxed">
+                <p className="text-text-secondary text-sm leading-relaxed">
                   {value.desc}
                 </p>
               </div>
@@ -70,7 +70,7 @@ export default function About() {
       </section>
 
       {/* TIMELINE */}
-      <section className="py-24 border-t border-border bg-black">
+      <section className="py-24 border-t border-border bg-surface-elevated">
         <div className="mx-auto max-w-7xl px-6">
           <div className="text-center mb-16">
             <span className="font-mono text-xs tracking-[0.2em] uppercase text-gold block mb-4">
@@ -99,7 +99,7 @@ export default function About() {
                   <h3 className="font-display font-bold text-base uppercase tracking-wider mb-2">
                     {milestone.title}
                   </h3>
-                  <p className="text-text-muted text-sm leading-relaxed">
+                  <p className="text-text-secondary text-sm leading-relaxed">
                     {milestone.desc}
                   </p>
                 </div>
@@ -110,17 +110,17 @@ export default function About() {
       </section>
 
       {/* CTA */}
-      <section className="py-24 border-t border-border bg-gradient-to-b from-black to-maroon/10">
+      <section className="py-24 border-t border-border bg-surface-elevated">
         <div className="mx-auto max-w-7xl px-6 text-center">
           <h2 className="font-display font-bold text-2xl sm:text-3xl lg:text-4xl uppercase tracking-tight mb-6">
             Be part of the story
           </h2>
-          <p className="text-text-muted text-lg max-w-xl mx-auto mb-10">
+          <p className="text-text-secondary text-lg max-w-xl mx-auto mb-10">
             Join thousands of users who are already shaping the future of finance.
           </p>
           <Link
             to="/contact"
-            className="inline-flex items-center gap-2 bg-gold text-black px-10 py-4 font-display font-bold text-sm tracking-wider uppercase hover:bg-gold-light transition-colors"
+            className="inline-flex items-center gap-2 bg-gold text-background px-10 py-4 font-display font-bold text-sm tracking-wider uppercase hover:bg-gold-light transition-colors"
           >
             Get Involved
             <ArrowRight className="w-4 h-4" />
